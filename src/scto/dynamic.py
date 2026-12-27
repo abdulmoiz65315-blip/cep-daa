@@ -96,7 +96,13 @@ class DynamicSSSP:
 
     # --------------------------------------------------------------- update
     def update(self, a: int, b: int, w_new: float) -> UpdateStats:
+        """Set w(a, b) = w_new in the graph and repair this tree."""
         old = self.g.set_weight(a, b, w_new)
+        return self.repair(a, b, old, w_new)
+
+    def repair(self, a: int, b: int, old: float, w_new: float) -> UpdateStats:
+        """Repair after w(a, b) changed from `old` to `w_new` (the graph has
+        already been updated).  Lets several trees share one graph."""
         dist = self.dist
         if w_new < old:
             if dist[a] + w_new < dist[b]:

@@ -43,3 +43,14 @@ def test_repair_touches_fewer_nodes_than_full_dijkstra():
     dyn = DynamicSSSP(g, 0)
     stats = dyn.apply(random_traffic_updates(g, 200, seed=2))
     assert sum(s.pops for s in stats) / len(stats) < g.n / 10
+
+
+def test_two_trees_share_one_graph_via_repair():
+    g = generate_city(300, 12)
+    d1, d2 = DynamicSSSP(g, 0), DynamicSSSP(g, 150)
+    for a, b, w in random_traffic_updates(g, 100, seed=5):
+        old = g.set_weight(a, b, w)
+        d1.repair(a, b, old, w)
+        d2.repair(a, b, old, w)
+    assert d1.dist == pytest.approx(dijkstra_all(g, 0)[0])
+    assert d2.dist == pytest.approx(dijkstra_all(g, 150)[0])
