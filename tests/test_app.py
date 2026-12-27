@@ -2,7 +2,7 @@ from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
-APP = str(Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py")
+APP = str(Path(__file__).resolve().parents[1] / "app" / "city_demo.py")
 
 
 def test_app_runs_and_reroutes():
@@ -25,7 +25,7 @@ def test_app_runs_and_reroutes():
 
 
 def test_pakistan_page_route_and_closure():
-    page = str(Path(__file__).resolve().parents[1] / "app" / "pages" / "Pakistan_Routes.py")
+    page = str(Path(__file__).resolve().parents[1] / "app" / "pakistan_routes.py")
     at = AppTest.from_file(page, default_timeout=60).run()
     assert not at.exception
     assert at.selectbox[0].value == "Quetta" and at.selectbox[1].value == "Karachi"

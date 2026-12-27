@@ -276,7 +276,7 @@ Jawab: Har size par 5 alag cities/instances. Graphs median aur IQR band dikhate 
 
 ## 11. Pakistan city-to-city route finder (naya feature)
 
-**Kya hai:** App ke sidebar mein **Pakistan Routes** page hai. Wahan 70 cities mein se koi bhi do chuno
+**Kya hai:** App kholte hi **Pakistan Routes** page aata hai (doosra page: Smart City Demo). Wahan 70 cities mein se koi bhi do chuno
 (saare provinces, GB, AJK), jaise Quetta → Karachi. System best route batata hai: map par, total km,
 time, beech ke shehar, highways, aur leg-by-leg table.
 

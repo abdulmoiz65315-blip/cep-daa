@@ -12,7 +12,7 @@ A multi-algorithm optimizer for traffic routing and transport resource allocatio
 | TSP: exact (Branch-and-Bound, Held–Karp, brute force) vs Nearest Neighbour and Christofides | `src/scto/tsp.py` |
 | NP-completeness: HAM-CYCLE ≤p decision-TSP (code + proof) | `src/scto/np_reduction.py` |
 | Integrated optimizer | `src/scto/optimizer.py` |
-| **Pakistan city-to-city route finder** (real OpenStreetMap data, 70 cities) | `src/scto/pakistan.py`, `data/`, `app/pages/Pakistan_Routes.py` |
+| **Pakistan city-to-city route finder** (real OpenStreetMap data, 70 cities) | `src/scto/pakistan.py`, `data/`, `app/pakistan_routes.py` |
 | SRS with UML diagrams (use case, class, sequence, activity, state, component, deployment, DFD, ERD) | `docs/SRS.docx`, `docs/diagrams/` |
 | Streamlit demo (map + live re-routing) | `app/streamlit_app.py` |
 | Tests (vs networkx and brute force) | `tests/` |
@@ -89,7 +89,7 @@ src/scto/        algorithms (package "scto")
 tests/           pytest suite
 benchmarks/      benchmark script
 results/         generated CSVs, figures, environment.txt
-app/             Streamlit demo (pages/Pakistan_Routes.py)
+app/             Streamlit app: streamlit_app.py (menu), pakistan_routes.py (opens first), city_demo.py
 data/            Pakistan cities, highway segments, OSRM validation routes (+ builder script)
 docs/            SRS builder, SRS.docx, diagrams/*.puml (+ rendered png)
 report/          report builder + Report.docx

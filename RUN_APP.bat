@@ -7,6 +7,6 @@ if not exist .venv\Scripts\python.exe (
   .venv\Scripts\python.exe -m pip install -r requirements.txt
   .venv\Scripts\python.exe -m pip install -e .
 )
-echo Opening http://localhost:8501  (Pakistan routes: left sidebar ^> Pakistan Routes)
+echo Opening http://localhost:8501  (Pakistan Routes opens first)
 .venv\Scripts\python.exe -m streamlit run app\streamlit_app.py
 pause

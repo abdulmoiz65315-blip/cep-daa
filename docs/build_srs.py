@@ -510,7 +510,7 @@ def build(m):
     table(["Req.", "Module(s)", "Verified by"], [
         ["FR-1, FR-2", "graph.py", "tests/test_graph_pathfinding.py"],
         ["FR-3 – FR-5", "pathfinding.py", "tests/test_graph_pathfinding.py (vs networkx)"],
-        ["FR-6 – FR-11, FR-14", "pakistan.py, app/pages/Pakistan_Routes.py", "tests/test_pakistan.py, demo"],
+        ["FR-6 – FR-11, FR-14", "pakistan.py, app/pakistan_routes.py", "tests/test_pakistan.py, demo"],
         ["FR-12, FR-13", "dynamic.py, pakistan.py", "tests/test_dynamic.py, tests/test_pakistan.py"],
         ["FR-15", "app/streamlit_app.py", "tests/test_app.py"],
         ["FR-16", "allocation.py", "tests/test_allocation.py (vs brute force)"],
