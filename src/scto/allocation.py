@@ -9,8 +9,9 @@ sum f_r(k_r).  (A resource-allocation / grouped-knapsack problem.)
 
 Three methods
 -------------
-* Greedy (marginal gain): give vehicles one at a time to the route with the
-  largest f_r(k_r + 1) - f_r(k_r).  O(B log R) with a heap.  Optimal when
+* Greedy (`greedy`): repeatedly commit vehicles to the route with the best
+  gain per vehicle for its next useful step.  O(B * R * C).  (The plain
+  one-vehicle-at-a-time `greedy_unit`, O(B log R), is also given.)  Optimal when
   every f_r is concave (diminishing returns) but NOT in general: a route that
   only becomes useful after a minimum number of buses (a "frequency
   threshold") has a non-concave f_r and fools greedy.
@@ -57,7 +58,10 @@ def value_of(tables: Sequence[Benefit], alloc: Sequence[int]) -> float:
 
 
 # -------------------------------------------------------------------- greedy
-def greedy(tables: Sequence[Benefit], B: int) -> AllocationResult:
+def greedy_unit(tables: Sequence[Benefit], B: int) -> AllocationResult:
+    """Plain marginal-gain greedy: one vehicle at a time to the route with the
+    largest f_r(k+1) - f_r(k) (binary heap, O(R + B log R)).  Stops when no
+    single vehicle helps, so on threshold routes it can allocate nothing."""
     R = len(tables)
     alloc = [0] * R
     heap = [(-(_f(t, 1) - _f(t, 0)), r) for r, t in enumerate(tables) if len(t) > 1]
@@ -68,12 +72,47 @@ def greedy(tables: Sequence[Benefit], B: int) -> AllocationResult:
             break
         neg_gain, r = heapq.heappop(heap)
         if -neg_gain <= 0:
-            break  # no positive marginal gain anywhere: greedy stops
+            break
         alloc[r] += 1
         steps += 1
         t = tables[r]
         if alloc[r] + 1 < len(t):
             heapq.heappush(heap, (-(t[alloc[r] + 1] - t[alloc[r]]), r))
+    return AllocationResult(alloc, value_of(tables, alloc), steps)
+
+
+def greedy(tables: Sequence[Benefit], B: int) -> AllocationResult:
+    """Greedy by best gain per vehicle (the version used everywhere).
+
+    Repeat while vehicles are left: for every route r with k_r vehicles, find
+    the smallest j >= 1 (j <= vehicles left) with f_r(k_r + j) > f_r(k_r) and
+    its rate (f_r(k_r + j) - f_r(k_r)) / j.  Commit the j vehicles of the route
+    with the best rate.  The choice is never revisited (greedy).
+    For concave f_r we always have j = 1, so this equals greedy_unit and is
+    optimal; with thresholds it is fast but can be sub-optimal.
+    Time O(B * R * C) worst case, C = max table length; O(R) extra space.
+    """
+    R = len(tables)
+    alloc = [0] * R
+    left = B
+    steps = 0
+    while left > 0:
+        best_rate, best_r, best_j = 0.0, -1, 0
+        for r, t in enumerate(tables):
+            k = alloc[r]
+            cur = _f(t, k)
+            for j in range(1, min(left, len(t) - 1 - k) + 1):
+                steps += 1
+                gain = t[k + j] - cur
+                if gain > 0:
+                    rate = gain / j
+                    if rate > best_rate:
+                        best_rate, best_r, best_j = rate, r, j
+                    break
+        if best_r < 0:
+            break
+        alloc[best_r] += best_j
+        left -= best_j
     return AllocationResult(alloc, value_of(tables, alloc), steps)
 
 

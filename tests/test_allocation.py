@@ -34,3 +34,11 @@ def test_greedy_fails_somewhere_on_random_threshold_instances():
     fails = sum(greedy(t, 12).value < dynamic_programming(t, 12).value - 1e-9
                 for t in (random_instance(8, 12, seed=s) for s in range(50)))
     assert fails > 0
+
+
+def test_greedy_unit_degenerates_on_thresholds():
+    from scto.allocation import greedy_unit
+    tables = [[0, 0, 0, 120], [0, 0, 80, 80]]   # both routes need >= 2 buses
+    assert greedy_unit(tables, 3).value == 0     # no single bus helps -> stops
+    assert greedy(tables, 3).value == 120
+    assert dynamic_programming(tables, 3).value == 120
