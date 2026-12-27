@@ -20,3 +20,7 @@ Thumbs.db
 .idea/
 # Office lock files
 ~$*
+# build metadata
+*.egg-info/
+build/
+dist/
