@@ -1,0 +1,23 @@
+@startuml
+!include _style.iuml
+title Sequence diagram - UC-1 Find best route (Quetta to Karachi)
+actor Commuter
+participant "Streamlit page\n(Pakistan_Routes)" as UI
+participant PakistanNetwork as NET
+participant "pathfinding.astar" as AS
+participant "CityGraph\n(distance or time)" as G
+Commuter -> UI : select From, To, criterion
+UI -> NET : route(src, dst, metric, "astar")
+NET -> NET : heuristic(metric, dst)\n(great-circle km [/ V_MAX])
+NET -> AS : astar(G, s, t, h)
+loop until t is popped from the heap
+  AS -> G : adj[u] (neighbours, weights)
+  AS -> AS : relax arcs, push f = g + h
+end
+AS --> NET : SearchResult(path, cost, expanded)
+NET -> NET : build legs (highway, km, hours)
+NET --> UI : Route
+UI -> NET : compare(src, dst, metric)
+NET --> UI : routes of Dijkstra, A*, BFS, DFS
+UI --> Commuter : map + metrics + leg table + comparison
+@enduml

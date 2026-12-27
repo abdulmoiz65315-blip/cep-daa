@@ -1,0 +1,18 @@
+@startuml
+!pragma layout smetana
+!include _style.iuml
+title DFD level 0 (context diagram)
+left to right direction
+rectangle "Commuter" as C
+rectangle "Traffic Controller" as T
+rectangle "Transport Planner" as P
+rectangle "OpenStreetMap\n(Nominatim, OSRM)" as OSM
+usecase "0\nSmart City\nTransportation\nOptimizer" as S
+C --> S : from city, to city, criterion
+S --> C : best route, km, hours, map
+T --> S : road closures, traffic updates
+S --> T : re-routed paths, repair timing
+P --> S : fleet size, demand, stops
+S --> P : bus allocation, service tour
+OSM --> S : coordinates, road km/hours\n(one-time build)
+@enduml

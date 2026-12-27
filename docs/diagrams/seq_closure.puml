@@ -1,0 +1,28 @@
+@startuml
+!include _style.iuml
+title Sequence diagram - UC-5/UC-6 Close a road and re-route
+actor "Traffic Controller" as TC
+participant "Streamlit page" as UI
+participant PakistanNetwork as NET
+participant CityGraph as G
+participant "DynamicSSSP\n(tree from source)" as DT
+participant "dijkstra_all\n(baseline)" as DJ
+TC -> UI : select road "Khuzdar - Uthal (N-25)"
+UI -> NET : set_closed(a, b, True, trees=[DT])
+loop both directions, both metrics
+  NET -> G : set_weight(x, y, INF) : old
+  NET -> DT : repair(x, y, old, INF)
+  alt arc (x, y) is in the shortest-path tree
+    DT -> DT : A = subtree(y); re-evaluate Bellman\nrecurrence from outside A
+    DT -> DT : Dijkstra pass restricted to A
+  else non-tree arc
+    DT -> DT : nothing to do
+  end
+end
+UI -> DJ : dijkstra_all(G, src) (timing + check)
+DJ --> UI : dist
+UI -> UI : compare DP-repair dist with baseline
+UI -> NET : route(src, dst) / tree_route(DT, dst)
+NET --> UI : new Route
+UI --> TC : new route, DP vs full time, "Same distances: True"
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+!pragma layout smetana
+!include _style.iuml
+title State diagram - a road segment (arc) under traffic
+[*] --> FreeFlow : city generated /\ndata loaded (w = base)
+FreeFlow --> Congested : traffic update\n1 < w/base <= 3
+Congested --> Jammed : update\nw/base > 3
+Jammed --> Congested : partial clearing
+Congested --> FreeFlow : clear (w = base)
+Jammed --> FreeFlow : clear (w = base)
+FreeFlow --> Closed : close road (w = INF)
+Congested --> Closed : close road
+Jammed --> Closed : close road
+Closed --> FreeFlow : reopen (w = base)
+note right of Closed
+  every transition calls
+  DynamicSSSP.repair(old, new)
+  so routes stay optimal
+end note
+@enduml

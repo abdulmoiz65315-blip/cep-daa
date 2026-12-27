@@ -1,0 +1,115 @@
+@startuml
+!pragma layout smetana
+!include _style.iuml
+title Class diagram (package scto)
+class CityGraph {
+  +coords : list[tuple]
+  +adj : list[dict[int, float]]
+  +radj : list[dict[int, float]]
+  +base : dict[tuple, float]
+  +add_edge(u, v, w)
+  +set_weight(u, v, w) : float
+  +path_cost(path) : float
+  +euclid(u, v) : float
+  +to_networkx()
+}
+class SearchResult {
+  +path : list[int]
+  +cost : float
+  +expanded : int
+}
+class "pathfinding <<module>>" as PF {
+  +dijkstra(g, s, t) : SearchResult
+  +dijkstra_all(g, s)
+  +astar(g, s, t, h) : SearchResult
+  +bfs(g, s, t) : SearchResult
+  +dfs(g, s, t) : SearchResult
+}
+class DynamicSSSP {
+  +s : int
+  +dist : list[float]
+  +parent : list[int]
+  +update(a, b, w) : UpdateStats
+  +repair(a, b, old, new) : UpdateStats
+  +route(t) : list[int]
+}
+class UpdateStats {
+  +kind : str
+  +affected : int
+  +pops : int
+}
+class "allocation <<module>>" as AL {
+  +greedy(tables, B)
+  +dynamic_programming(tables, B)
+  +branch_and_bound(tables, B)
+}
+class AllocationResult {
+  +alloc : list[int]
+  +value : float
+  +nodes : int
+}
+class "tsp <<module>>" as TS {
+  +branch_and_bound(D)
+  +held_karp(D)
+  +nearest_neighbor(D)
+  +christofides(D)
+  +symmetric_metric_instance(D)
+}
+class TourResult {
+  +tour : list[int]
+  +cost : float
+}
+class SmartCityOptimizer {
+  +depot : int
+  +fleet : int
+  +traffic_event(updates) : dict
+  +benefit_tables()
+  +allocate() : dict
+  +service_tour() : dict
+  +run_scenario() : dict
+}
+class BusRoute {
+  +hub : int
+  +demand : int
+  +round_trip_min : float
+}
+class PakistanNetwork {
+  +names : list[str]
+  +latlon : list[tuple]
+  +graphs : dict[metric, CityGraph]
+  +closed : set
+  +route(src, dst, metric, algorithm) : Route
+  +compare(src, dst, metric)
+  +set_closed(a, b, closed, trees)
+  +heuristic(metric, target)
+}
+class Route {
+  +cities : list[str]
+  +km : float
+  +hours : float
+  +highways : list[str]
+}
+class Leg {
+  +src : str
+  +dst : str
+  +highway : str
+  +km : float
+  +hours : float
+}
+PF ..> CityGraph : reads
+PF ..> SearchResult : returns
+DynamicSSSP --> CityGraph : g
+DynamicSSSP ..> UpdateStats
+AL ..> AllocationResult
+TS ..> TourResult
+SmartCityOptimizer *-- "1" CityGraph
+SmartCityOptimizer *-- "1" DynamicSSSP
+SmartCityOptimizer *-- "1..*" BusRoute
+SmartCityOptimizer ..> AL
+SmartCityOptimizer ..> TS
+PakistanNetwork *-- "2" CityGraph : distance, time
+PakistanNetwork ..> PF
+PakistanNetwork ..> DynamicSSSP
+PakistanNetwork ..> Route
+Route *-- "1..*" Leg
+@enduml

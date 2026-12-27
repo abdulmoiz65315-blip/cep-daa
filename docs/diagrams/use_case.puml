@@ -1,0 +1,40 @@
+@startuml
+!pragma layout smetana
+!include _style.iuml
+left to right direction
+title Use case diagram - Smart City Transportation Optimizer
+actor "Commuter /\nTraveller" as C
+actor "Traffic\nController" as T
+actor "Transport\nPlanner" as P
+actor "Evaluator /\nInstructor" as E
+rectangle "Smart City Transportation Optimizer" {
+  usecase "UC-1 Find best route\nbetween two Pakistani cities" as UC1
+  usecase "UC-2 Choose criterion\n(distance / time)" as UC2
+  usecase "UC-3 View route on map\nand leg-by-leg table" as UC3
+  usecase "UC-4 Compare algorithms\n(A*, Dijkstra, BFS, DFS)" as UC4
+  usecase "UC-5 Close / reopen\na road" as UC5
+  usecase "UC-6 Re-route with\nDP repair" as UC6
+  usecase "UC-7 Generate synthetic\ncity (seeded)" as UC7
+  usecase "UC-8 Simulate traffic jam" as UC8
+  usecase "UC-9 Allocate buses\nto routes" as UC9
+  usecase "UC-10 Plan service-vehicle\ntour (TSP)" as UC10
+  usecase "UC-11 Run benchmarks" as UC11
+  usecase "UC-12 Build report\nand slides" as UC12
+}
+C --> UC1
+C --> UC4
+UC1 ..> UC2 : <<include>>
+UC1 ..> UC3 : <<include>>
+UC6 ..> UC1 : <<extend>>
+T --> UC5
+T --> UC8
+UC5 ..> UC6 : <<include>>
+UC8 ..> UC6 : <<include>>
+P --> UC7
+P --> UC9
+P --> UC10
+UC9 ..> UC6 : <<include>>\n(uses repaired times)
+E --> UC11
+E --> UC12
+E --> UC4
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+!include _style.iuml
+title Activity diagram - route search with A* (UC-1)
+start
+:Read From, To, criterion;
+if (From == To?) then (yes)
+  :Show "choose two different cities";
+  stop
+endif
+:h(v) = great-circle(v, To) [ / V_MAX for time ];
+:g(From) = 0; push (h(From), From);
+while (heap not empty?) is (yes)
+  :pop node u with smallest f = g + h;
+  if (u already closed?) then (yes)
+  else (no)
+    :close u;
+    if (u == To?) then (yes)
+      :reconstruct path from parent[];
+      :build legs (highway, km, hours);
+      :show map, metrics, leg table;
+      stop
+    endif
+    :for each open road (u, v):\nif g(u) + w(u,v) < g(v):\nupdate g(v), parent(v), push f(v);
+  endif
+endwhile (no)
+:Show "no open road between these cities";
+stop
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+!pragma layout smetana
+!include _style.iuml
+title DFD level 1
+rectangle "Commuter" as C
+rectangle "Traffic Controller" as T
+rectangle "Transport Planner" as P
+rectangle "OpenStreetMap" as OSM
+usecase "1.0\nBuild road\nnetwork" as P1
+usecase "2.0\nSearch route\n(A*, Dijkstra)" as P2
+usecase "3.0\nApply traffic /\nclosures (DP repair)" as P3
+usecase "4.0\nAllocate buses\n(Greedy/DP/B&B)" as P4
+usecase "5.0\nPlan tour\n(TSP)" as P5
+database "D1 Cities" as D1
+database "D2 Road segments" as D2
+database "D3 Shortest-path\ntree (dist, parent)" as D3
+OSM --> P1 : coordinates, km, hours
+P1 --> D1 : city records
+P1 --> D2 : segment records
+C --> P2 : from, to, criterion
+D1 --> P2 : coordinates
+D2 --> P2 : weights
+P2 --> C : route
+T --> P3 : closures, weight changes
+P3 --> D2 : updated weights
+P3 --> D3 : repaired dist / parent
+D3 --> P2 : current tree
+P --> P4 : fleet, demand
+D3 --> P4 : round-trip times
+P4 --> P : allocation
+P --> P5 : stops
+D2 --> P5 : distance matrix
+P5 --> P : tour
+@enduml

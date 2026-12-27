@@ -1,0 +1,24 @@
+@startuml
+!pragma layout smetana
+!include _style.iuml
+title Deployment diagram
+node "Student laptop (Windows 11)" as L {
+  node "Python 3 virtual environment (.venv)" as V {
+    artifact "scto package" as PKG
+    artifact "Streamlit server :8501" as ST
+    artifact "data/*.csv" as CSV
+  }
+  node "Web browser" as B
+}
+cloud "Internet (optional)" as I {
+  node "OSM Nominatim" as NOM
+  node "OSRM routing server" as OSRM
+  node "Map tile server\n(basemap only)" as TILE
+}
+B --> ST : HTTP localhost:8501
+ST --> PKG
+PKG --> CSV
+B ..> TILE : background map tiles
+V ..> NOM : build_pakistan_dataset.py\n(one-time, coordinates)
+V ..> OSRM : build_pakistan_dataset.py\n(one-time, km and hours)
+@enduml

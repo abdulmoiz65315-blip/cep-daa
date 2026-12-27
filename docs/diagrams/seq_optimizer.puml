@@ -1,0 +1,22 @@
+@startuml
+!include _style.iuml
+title Sequence diagram - integrated optimizer after a traffic event
+actor Planner
+participant SmartCityOptimizer as O
+participant DynamicSSSP as D
+participant "allocation" as A
+participant "tsp" as T
+Planner -> O : run_scenario()
+O -> O : commute routes with all 4 algorithms
+O -> O : _snapshot() (before)
+O -> D : apply(jam updates)
+D --> O : UpdateStats[]
+O -> O : refresh_routes()\n(round trips from repaired distances)
+O -> O : benefit_tables()
+O -> A : greedy / dynamic_programming / branch_and_bound
+A --> O : AllocationResult x3
+O -> T : city_instance(stops)\nbranch_and_bound, nearest_neighbor
+O -> T : christofides(symmetric_metric_instance(D))
+T --> O : TourResult x3
+O --> Planner : report (before / traffic / after)
+@enduml

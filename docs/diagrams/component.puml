@@ -1,0 +1,52 @@
+@startuml
+!pragma layout smetana
+!include _style.iuml
+title Component diagram
+package "Presentation" {
+  [Streamlit app\n(streamlit_app.py)] as APP
+  [Pakistan Routes page] as PKP
+  [CLI\n(python -m scto.optimizer / scto.pakistan)] as CLI
+}
+package "Algorithms (src/scto)" {
+  [graph] as GR
+  [pathfinding] as PF
+  [dynamic] as DY
+  [allocation] as AL
+  [tsp] as TSP
+  [np_reduction] as NP
+  [optimizer] as OPT
+  [pakistan] as PK
+}
+package "Tooling" {
+  [benchmarks/run_benchmarks.py] as BEN
+  [report/build_report.py] as REP
+  [presentation/build_slides.py] as SLD
+  [tests (pytest)] as TST
+}
+database "data/*.csv\n(cities, roads,\nvalidation)" as DATA
+database "results/*.csv\n+ figures" as RES
+APP --> OPT
+APP --> DY
+PKP --> PK
+CLI --> OPT
+CLI --> PK
+OPT --> PF
+OPT --> DY
+OPT --> AL
+OPT --> TSP
+PK --> PF
+PK --> DY
+PK --> DATA
+PF --> GR
+DY --> PF
+TSP --> PF
+NP --> TSP
+BEN --> PF
+BEN --> DY
+BEN --> AL
+BEN --> TSP
+BEN --> RES
+REP --> RES
+SLD --> RES
+TST ..> GR
+@enduml

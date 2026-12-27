@@ -1,0 +1,118 @@
+@startuml
+!pragma layout smetana
+!include _style.iuml
+hide circle
+skinparam linetype ortho
+title Entity-relationship diagram (logical data model)
+entity PROVINCE {
+  * province_name : text <<PK>>
+}
+entity CITY {
+  * city_id : int <<PK>>
+  --
+  * name : text <<unique>>
+  * province_name : text <<FK>>
+  * lat : real
+  * lon : real
+  source : text
+}
+entity HIGHWAY {
+  * highway_label : text <<PK>>
+}
+entity ROAD_SEGMENT {
+  * src_city_id : int <<PK, FK>>
+  * dst_city_id : int <<PK, FK>>
+  --
+  * highway_label : text <<FK>>
+  * distance_km : real
+  * duration_h : real
+  * is_closed : bool
+  source : text
+}
+entity ROUTE_QUERY {
+  * query_id : int <<PK>>
+  --
+  * from_city_id : int <<FK>>
+  * to_city_id : int <<FK>>
+  * criterion : {distance, time}
+  * algorithm : {astar, dijkstra, bfs, dfs}
+  total_km : real
+  total_h : real
+  expanded : int
+}
+entity ROUTE_LEG {
+  * query_id : int <<PK, FK>>
+  * seq_no : int <<PK>>
+  --
+  * src_city_id : int <<FK>>
+  * dst_city_id : int <<FK>>
+}
+entity OSRM_REFERENCE {
+  * src_city_id : int <<PK, FK>>
+  * dst_city_id : int <<PK, FK>>
+  --
+  osrm_distance_km : real
+  osrm_duration_h : real
+}
+entity INTERSECTION {
+  * node_id : int <<PK>>
+  --
+  x : real
+  y : real
+}
+entity ROAD {
+  * u : int <<PK, FK>>
+  * v : int <<PK, FK>>
+  --
+  base_weight : real
+  weight : real
+}
+entity TRAFFIC_EVENT {
+  * event_id : int <<PK>>
+  --
+  * u : int <<FK>>
+  * v : int <<FK>>
+  new_weight : real
+}
+entity BUS_ROUTE {
+  * route_id : int <<PK>>
+  --
+  * depot_node : int <<FK>>
+  * hub_node : int <<FK>>
+  demand_pax_h : int
+  round_trip_min : real
+}
+entity ALLOCATION {
+  * run_id : int <<PK>>
+  * route_id : int <<PK, FK>>
+  --
+  method : {greedy, dp, bnb}
+  buses : int
+}
+entity SERVICE_TOUR {
+  * tour_id : int <<PK>>
+  --
+  method : {bnb, nn, christofides}
+  cost : real
+}
+entity TOUR_STOP {
+  * tour_id : int <<PK, FK>>
+  * seq_no : int <<PK>>
+  --
+  * node_id : int <<FK>>
+}
+PROVINCE ||--o{ CITY : contains
+CITY ||--o{ ROAD_SEGMENT : "starts"
+CITY ||--o{ ROAD_SEGMENT : "ends"
+HIGHWAY ||--o{ ROAD_SEGMENT : labels
+CITY ||--o{ ROUTE_QUERY : "from / to"
+ROUTE_QUERY ||--|{ ROUTE_LEG : has
+ROAD_SEGMENT ||--o{ ROUTE_LEG : "used by"
+CITY ||--o{ OSRM_REFERENCE : "pair"
+INTERSECTION ||--o{ ROAD : "u / v"
+ROAD ||--o{ TRAFFIC_EVENT : changes
+INTERSECTION ||--o{ BUS_ROUTE : "depot / hub"
+BUS_ROUTE ||--o{ ALLOCATION : receives
+SERVICE_TOUR ||--|{ TOUR_STOP : visits
+INTERSECTION ||--o{ TOUR_STOP : "is"
+@enduml

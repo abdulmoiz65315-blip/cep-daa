@@ -271,3 +271,63 @@ Jawab: Har size par 5 alag cities/instances. Graphs median aur IQR band dikhate 
 - **PLO 2:** Real constraints (one-way, traffic, headway, fleet limit) → section 1
 - **PLO 3:** Integrated optimizer + demo → section 2
 - **PLO 5:** Tools: Python, pytest, networkx, tracemalloc, matplotlib, Streamlit → sections 7–9
+
+---
+
+## 11. Pakistan city-to-city route finder (naya feature)
+
+**Kya hai:** App ke sidebar mein **Pakistan Routes** page hai. Wahan 70 cities mein se koi bhi do chuno
+(saare provinces, GB, AJK), jaise Quetta → Karachi. System best route batata hai: map par, total km,
+time, beech ke shehar, highways, aur leg-by-leg table.
+
+**Data kahan se aaya (invent nahi kiya):**
+- City coordinates: **OpenStreetMap Nominatim**
+- Har highway segment ki road distance (km) aur driving time: **OSRM** (OpenStreetMap routing)
+- Road ki asli shakal (map par curve): OSRM geometry
+- Yeh sab ek dafa download karke `data/` folder mein CSV/JSON mein save kiya. Is liye routing bina
+  internet ke chalti hai; sirf background map ko internet chahiye.
+- Kaunsa shehar kis shehar se kis highway (M-2, N-5, N-25, N-55...) se juda hai, yeh list maine NHA
+  network ke mutabiq banayi. Numbers OSRM se aaye.
+
+**Algorithm:** Wahi hamara apna A* aur Dijkstra. Graph: city = node, highway segment = edge, aur
+weight = km (shortest) ya hours (fastest).
+- **Distance ka heuristic:** great-circle (zameen par seedhi) doori. Koi road is se chhoti nahi ho sakti,
+  is liye yeh admissible hai.
+- **Time ka heuristic:** great-circle ÷ V_MAX. V_MAX = data mein sab se tez "seedhi-line speed"
+  (≈ 82 km/h). Is se heuristic kabhi asli time se zyada nahi hota.
+
+**Example (measured):** Quetta → Karachi = **696 km, 8.6 ghante**, N-25 se (Kalat, Khuzdar, Uthal, Hub).
+OSRM ka apna route: 688 km, 8.3 h. A* ne sirf **8** cities expand kiye, Dijkstra ne **31**.
+
+**Road band karo (flood/accident):** "Close roads" mein Quetta – Kalat band karo. DP repair se naya route
+aata hai: **880 km** via Sibi, Jacobabad, Sukkur, Khairpur, Nawabshah, Hyderabad. Saath mein DP repair ka
+time vs full Dijkstra ka time, aur "Same distances: True" bhi dikhta hai.
+
+**Accuracy check:** 20 city pairs par hamara fastest route OSRM ke fastest door-to-door route se compare
+kiya. Average **+10.4%** zyada time, aur worst **+32.5%** (lambi pahari/registani roads). Wajah: hamara
+network shehar ke center se center tak highway segments jorta hai, jabke OSRM har chhoti road use kar
+sakta hai.
+
+**Sawal: Kya yeh Google Maps jaisa hai?**
+Jawab: Nahi. Yeh highway-level network hai (70 cities, 106 segments) aur live traffic nahi hai. Lekin
+algorithm wahi hai jo navigation apps mein hota hai (A*/Dijkstra), aur data real OpenStreetMap ka hai.
+
+**Sawal: BFS yahan kya dega?**
+Jawab: Sab se kam segments wala route. Zaroori nahi ke woh sab se chhota ho; comparison table mein
+"optimal? no" dikhega.
+
+**Sawal: Mam koi bhi shehar search karein jo list mein nahi?**
+Jawab: Abhi 70 bade shehar hain. Naya shehar add karna ho to `data/build_pakistan_dataset.py` mein city
+aur us ke highway segments likho aur script chalao. Woh coordinates aur km khud OpenStreetMap se le aayega.
+
+## 12. SRS aur diagrams
+
+`docs/SRS.docx` (IEEE 830 format) mein yeh sab hai: purpose, scope, users, functional requirements
+(FR-1…FR-21), non-functional requirements (measured numbers ke saath), use case descriptions, aur
+diagrams: **use case, class, 3 sequence, activity, state, component, deployment, DFD level 0 aur 1,
+ERD**, data dictionary, aur traceability matrix (har requirement → code → test).
+Diagrams ka source `docs/diagrams/*.puml` (PlantUML) mein hai.
+
+**Sawal: ERD kyun, jab database hi nahi?**
+Jawab: Data CSV files aur memory mein hai. ERD **logical data model** dikhata hai: City, Road Segment,
+Highway, Route Query, Route Leg, Traffic Event, Bus Route, Allocation, Tour waghera, aur un ke relations.
