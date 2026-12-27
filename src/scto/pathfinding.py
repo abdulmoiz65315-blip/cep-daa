@@ -153,8 +153,8 @@ def bfs(g: CityGraph, s: int, t: int) -> SearchResult:
         if u == t:
             p = reconstruct(parent, s, t)
             return SearchResult(p, g.path_cost(p), expanded)
-        for v in g.adj[u]:
-            if v not in parent:
+        for v, w in g.adj[u].items():
+            if v not in parent and w != INF:   # INF weight = closed road
                 parent[v] = u
                 q.append(v)
     return SearchResult([], INF, expanded)
@@ -172,8 +172,8 @@ def dfs(g: CityGraph, s: int, t: int) -> SearchResult:
         if u == t:
             p = reconstruct(parent, s, t)
             return SearchResult(p, g.path_cost(p), expanded)
-        for v in g.adj[u]:
-            if v not in parent:
+        for v, w in g.adj[u].items():
+            if v not in parent and w != INF:   # INF weight = closed road
                 parent[v] = u
                 stack.append(v)
     return SearchResult([], INF, expanded)

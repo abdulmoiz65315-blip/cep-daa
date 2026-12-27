@@ -82,7 +82,7 @@ algo = st.sidebar.radio("Compare algorithm", list(ALGORITHMS), index=1,
 
 st.sidebar.header("Traffic")
 c1, c2 = st.sidebar.columns(2)
-if c1.button("Jam my route", use_container_width=True):
+if c1.button("Jam my route", width="stretch"):
     S.prev_route = S.tree.route(dst)
     rng = random.Random(len(S.log) + 1)
     path = S.prev_route
@@ -90,11 +90,11 @@ if c1.button("Jam my route", use_container_width=True):
            if rng.random() < 0.6] or [(path[0], path[1], g.base[(path[0], path[1])] * 6)]
     S.event = apply_updates(ups)
     S.log.append(f"Jam on {len(ups)} road(s) of the current route")
-if c2.button("Random traffic", use_container_width=True):
+if c2.button("Random traffic", width="stretch"):
     S.prev_route = S.tree.route(dst)
     S.event = apply_updates(random_traffic_updates(g, 50, seed=len(S.log) + 100))
     S.log.append("50 random traffic changes")
-if st.sidebar.button("Clear all traffic", use_container_width=True):
+if st.sidebar.button("Clear all traffic", width="stretch"):
     S.prev_route = S.tree.route(dst)
     ups = [(u, v, g.base[(u, v)]) for u, v, w in g.edges() if w != g.base[(u, v)]]
     S.event = apply_updates(ups)
@@ -168,7 +168,7 @@ with right:
         rows.append({"algorithm": name, "cost (min)": round(r.cost, 2), "hops": len(r.path) - 1,
                      "nodes expanded": r.expanded,
                      "weighted-optimal?": "yes" if abs(r.cost - cost) < 1e-9 else "no"})
-    st.dataframe(rows, hide_index=True, use_container_width=True)
+    st.dataframe(rows, hide_index=True, width="stretch")
     st.caption("BFS minimises hops and DFS returns any path, so neither guarantees the cheapest "
                "weighted route. Dijkstra and A* (admissible straight-line heuristic) always do.")
 
@@ -182,7 +182,7 @@ with right:
     st.dataframe([{"route → hub": f"R{i} → {r.hub}", "round trip (min)": round(r.round_trip_min, 1),
                    "demand (pax/h)": r.demand, "greedy": alloc["greedy"].alloc[i],
                    "DP": alloc["dp"].alloc[i], "B&B": alloc["bnb"].alloc[i]}
-                  for i, r in enumerate(S.opt.routes)], hide_index=True, use_container_width=True)
+                  for i, r in enumerate(S.opt.routes)], hide_index=True, width="stretch")
     st.write(f"Passengers/hour: greedy **{alloc['greedy'].value:.0f}**, DP **{alloc['dp'].value:.0f}**, "
              f"B&B **{alloc['bnb'].value:.0f}**")
 
@@ -192,7 +192,7 @@ with right:
             {"method": "Nearest neighbour", "cost (min)": round(tour["nearest_neighbor"][1], 2)},
             {"method": "Christofides (planned on symmetric metric)",
              "cost (min)": round(tour["christofides_tour_real_cost"], 2)}]
-    st.dataframe(trow, hide_index=True, use_container_width=True)
+    st.dataframe(trow, hide_index=True, width="stretch")
 
     if S.log:
         st.caption("Event log: " + " · ".join(S.log[-6:]))

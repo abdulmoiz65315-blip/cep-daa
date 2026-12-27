@@ -1,0 +1,71 @@
+name,province,lat,lon,source
+Lahore,Punjab,31.565682,74.314183,OpenStreetMap Nominatim
+Faisalabad,Punjab,31.422056,73.092325,OpenStreetMap Nominatim
+Rawalpindi,Punjab,33.591545,73.053721,OpenStreetMap Nominatim
+Multan,Punjab,30.197838,71.471968,OpenStreetMap Nominatim
+Gujranwala,Punjab,32.152531,74.193375,OpenStreetMap Nominatim
+Sialkot,Punjab,32.494487,74.541564,OpenStreetMap Nominatim
+Sargodha,Punjab,32.083651,72.676461,OpenStreetMap Nominatim
+Bahawalpur,Punjab,29.402950,71.652345,OpenStreetMap Nominatim
+Rahim Yar Khan,Punjab,28.422541,70.303424,OpenStreetMap Nominatim
+Sahiwal,Punjab,30.671510,73.111057,OpenStreetMap Nominatim
+Okara,Punjab,30.809128,73.449330,OpenStreetMap Nominatim
+Sheikhupura,Punjab,31.708528,73.986401,OpenStreetMap Nominatim
+Kasur,Punjab,31.117514,74.447831,OpenStreetMap Nominatim
+Jhelum,Punjab,33.244448,73.618934,OpenStreetMap Nominatim
+Gujrat,Punjab,32.562785,74.064535,OpenStreetMap Nominatim
+Chakwal,Punjab,32.932827,72.862976,OpenStreetMap Nominatim
+Attock,Punjab,33.769532,72.361091,OpenStreetMap Nominatim
+Mianwali,Punjab,32.579390,71.535317,OpenStreetMap Nominatim
+Bhakkar,Punjab,31.622111,71.065058,OpenStreetMap Nominatim
+Layyah,Punjab,30.968101,70.943384,OpenStreetMap Nominatim
+Jhang,Punjab,31.272880,72.310307,OpenStreetMap Nominatim
+Khanewal,Punjab,30.302253,71.927892,OpenStreetMap Nominatim
+Vehari,Punjab,30.044927,72.350095,OpenStreetMap Nominatim
+Muzaffargarh,Punjab,30.074310,71.190622,OpenStreetMap Nominatim
+Dera Ghazi Khan,Punjab,30.032137,70.640111,OpenStreetMap Nominatim
+Rajanpur,Punjab,29.100254,70.337870,OpenStreetMap Nominatim
+Islamabad,Islamabad,33.693812,73.065151,OpenStreetMap Nominatim
+Karachi,Sindh,24.854684,67.020706,OpenStreetMap Nominatim
+Hyderabad,Sindh,25.407536,68.361346,OpenStreetMap Nominatim
+Sukkur,Sindh,27.700752,68.866308,OpenStreetMap Nominatim
+Larkana,Sindh,27.556480,68.210151,OpenStreetMap Nominatim
+Nawabshah,Sindh,26.245292,68.404023,OpenStreetMap Nominatim
+Mirpur Khas,Sindh,25.526388,69.011239,OpenStreetMap Nominatim
+Thatta,Sindh,24.746900,67.924028,OpenStreetMap Nominatim
+Badin,Sindh,24.662329,68.838472,OpenStreetMap Nominatim
+Jacobabad,Sindh,28.281309,68.436436,OpenStreetMap Nominatim
+Dadu,Sindh,26.727484,67.780497,OpenStreetMap Nominatim
+Khairpur,Sindh,27.520487,68.738315,OpenStreetMap Nominatim
+Ghotki,Sindh,27.994070,69.313417,OpenStreetMap Nominatim
+Peshawar,Khyber Pakhtunkhwa,34.012385,71.578746,OpenStreetMap Nominatim
+Mardan,Khyber Pakhtunkhwa,34.193797,72.045147,OpenStreetMap Nominatim
+Nowshera,Khyber Pakhtunkhwa,34.015561,71.981283,OpenStreetMap Nominatim
+Abbottabad,Khyber Pakhtunkhwa,34.143614,73.213275,OpenStreetMap Nominatim
+Mansehra,Khyber Pakhtunkhwa,34.328685,73.199313,OpenStreetMap Nominatim
+Mingora (Swat),Khyber Pakhtunkhwa,34.772537,72.360771,OpenStreetMap Nominatim
+Chitral,Khyber Pakhtunkhwa,35.850889,71.790190,OpenStreetMap Nominatim
+Kohat,Khyber Pakhtunkhwa,33.596714,71.439994,OpenStreetMap Nominatim
+Bannu,Khyber Pakhtunkhwa,32.985701,70.603602,OpenStreetMap Nominatim
+Dera Ismail Khan,Khyber Pakhtunkhwa,31.827527,70.909092,OpenStreetMap Nominatim
+Quetta,Balochistan,30.191627,67.000756,OpenStreetMap Nominatim
+Gwadar,Balochistan,25.147982,62.325455,OpenStreetMap Nominatim
+Turbat,Balochistan,26.002789,63.050561,OpenStreetMap Nominatim
+Khuzdar,Balochistan,27.800013,66.616654,OpenStreetMap Nominatim
+Kalat,Balochistan,29.029138,66.588776,OpenStreetMap Nominatim
+Sibi,Balochistan,29.550010,67.883340,OpenStreetMap Nominatim
+Zhob,Balochistan,31.339706,69.447700,OpenStreetMap Nominatim
+Loralai,Balochistan,30.366865,68.600065,OpenStreetMap Nominatim
+Chaman,Balochistan,30.924945,66.440530,OpenStreetMap Nominatim
+Panjgur,Balochistan,26.961607,64.115334,OpenStreetMap Nominatim
+Nushki,Balochistan,29.544279,66.050969,OpenStreetMap Nominatim
+Dalbandin,Balochistan,28.890622,64.409104,OpenStreetMap Nominatim
+Taftan,Balochistan,28.972547,61.556933,OpenStreetMap Nominatim
+Hub,Balochistan,25.020934,66.877283,OpenStreetMap Nominatim
+Uthal,Balochistan,25.807193,66.621906,OpenStreetMap Nominatim
+Ormara,Balochistan,25.210563,64.637491,OpenStreetMap Nominatim
+Pasni,Balochistan,25.264384,63.472346,OpenStreetMap Nominatim
+Gilgit,Gilgit-Baltistan,35.920810,74.314044,OpenStreetMap Nominatim
+Skardu,Gilgit-Baltistan,35.287133,75.655312,OpenStreetMap Nominatim
+Muzaffarabad,Azad Kashmir,34.373475,73.470241,OpenStreetMap Nominatim
+Mirpur (AJK),Azad Kashmir,33.148635,73.748210,OpenStreetMap Nominatim

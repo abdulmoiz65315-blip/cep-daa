@@ -1,0 +1,21 @@
+src,dst,osrm_distance_km,osrm_duration_h
+Quetta,Karachi,688.00,8.258
+Karachi,Lahore,1212.79,13.811
+Karachi,Islamabad,1417.52,16.507
+Peshawar,Karachi,1552.84,17.993
+Gwadar,Lahore,1824.35,21.016
+Quetta,Islamabad,890.23,10.771
+Multan,Peshawar,670.07,7.934
+Sukkur,Gilgit,1418.83,16.470
+Faisalabad,Quetta,795.45,10.400
+Hyderabad,Rawalpindi,1250.77,14.756
+Bahawalpur,Peshawar,740.91,8.817
+Dera Ismail Khan,Karachi,1055.93,13.850
+Turbat,Quetta,750.30,9.099
+Lahore,Muzaffarabad,408.66,5.288
+Sialkot,Multan,436.91,5.260
+Larkana,Lahore,834.37,9.210
+Chitral,Islamabad,404.37,4.640
+Zhob,Lahore,624.10,8.011
+Taftan,Karachi,993.30,12.413
+Skardu,Lahore,894.02,11.279

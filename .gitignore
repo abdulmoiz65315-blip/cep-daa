@@ -24,3 +24,6 @@ Thumbs.db
 *.egg-info/
 build/
 dist/
+
+# downloaded tools (PlantUML jar, fetched by docs/build_srs.py)
+tools/
