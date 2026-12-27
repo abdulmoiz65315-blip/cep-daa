@@ -1,0 +1,22 @@
+# virtual environments
+.venv/
+venv/
+env/
+# caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+# secrets
+.env
+.env.*
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Office lock files
+~$*
