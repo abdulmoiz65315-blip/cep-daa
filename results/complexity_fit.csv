@@ -1,0 +1,14 @@
+algorithm,theory,predicted_exponent,measured_exponent,note
+dijkstra_sssp,O((V+E) log V)  vs n,1.153,1.0,full SSSP
+bfs,O(V+E)  vs n,1.012,0.9,"point-to-point query, early exit"
+dfs,O(V+E)  vs n,1.012,0.924,"point-to-point query, early exit"
+dijkstra,O((V+E) log V)  vs n,1.153,0.962,"point-to-point query, early exit"
+astar,O((V+E) log V) worst  vs n,1.153,0.887,"point-to-point query, early exit"
+full Dijkstra per update,O((V+E) log V) vs n,1.135,1.008,
+DP repair per update,O(|delta| log |delta|) vs n,,0.354,"depends on affected region, not on n"
+allocation dp,O(R B^2) vs B,2.0,1.519,
+allocation greedy,O(B R C) vs B (C ~ threshold),1.0,0.953,
+Held-Karp,O(n^2 2^n): growth factor per +1 city,2.559,2.252,exponent column = multiplicative growth per extra city
+TSP branch&bound,O(n!) worst: growth per +1 city,,2.52,pruning keeps it far below n!
+TSP nearest_neighbor,O(n^2),2.0,1.697,
+TSP christofides,O(n^3),3.0,2.541,matching via networkx blossom

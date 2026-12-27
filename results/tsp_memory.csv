@@ -1,0 +1,17 @@
+n,method,peak_kib
+25,nearest_neighbor,1.8828125
+25,christofides,67.716796875
+50,nearest_neighbor,2.4296875
+50,christofides,209.302734375
+100,nearest_neighbor,3.6484375
+100,christofides,643.794921875
+200,nearest_neighbor,6.1796875
+200,christofides,1943.607421875
+400,nearest_neighbor,11.0546875
+400,christofides,9612.208984375
+8,held_karp,43.4296875
+8,bnb,4.375
+10,held_karp,199.0078125
+10,bnb,5.515625
+12,held_karp,908.4609375
+12,bnb,6.03125

@@ -1,0 +1,9 @@
+n,method,peak_kib
+400,dp_repair_per_update,0.70703125
+400,full_dijkstra,21.4375
+1600,dp_repair_per_update,0.1796875
+1600,full_dijkstra,80.4453125
+6400,dp_repair_per_update,0.153125
+6400,full_dijkstra,309.125
+25600,dp_repair_per_update,9.860546875
+25600,full_dijkstra,1217.4140625
