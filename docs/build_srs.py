@@ -231,8 +231,14 @@ def build(m):
     para("including Pakistan inter-city route finder", 14, align=WD_ALIGN_PARAGRAPH.CENTER, after=30)
     para("Version 1.1  ·  IEEE 830 / ISO/IEC/IEEE 29148 structure", 11, color=INK2,
          align=WD_ALIGN_PARAGRAPH.CENTER, after=30)
-    for lab in ("Prepared by", "Roll number", "Course", "University", "Instructor", "Date"):
-        para(f"**{lab}:**  " + "_" * 36, 12, align=WD_ALIGN_PARAGRAPH.CENTER, after=10)
+    para("**Prepared by**", 12, align=WD_ALIGN_PARAGRAPH.CENTER, after=4)
+    table(["Name", "Roll number"],
+          [["Abdul Moiz", "65315"], ["Znaira Khan", " "], ["Aqsa", " "]], [7.0, 5.0], size=11)
+    for lab, val in (("Course", "Design and Analysis of Algorithms (DAA)"),
+                     ("Instructor", "Ma'am Imra"),
+                     ("University", "_" * 30),
+                     ("Date", "28 December 2026")):
+        para(f"**{lab}:**  {val}", 12, align=WD_ALIGN_PARAGRAPH.CENTER, after=10)
     pagebreak()
     h("Revision history")
     table(["Version", "Change"], [["1.0", "Algorithms, integrated optimizer, synthetic city demo"],
